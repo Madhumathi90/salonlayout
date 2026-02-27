@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Services - Luxe Salon</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#5b2333;
+    color:white;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#6d273b;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#ff4f81;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+}
+
+nav a.active{
+    color:#ff4f81;
+}
+
+.profile{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:url('https://i.pravatar.cc/100') center/cover;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:url('https://images.unsplash.com/photo-1519699047748-de8e457a634e') center/cover no-repeat;
+    height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.5);
+    padding:40px;
+    border-radius:10px;
+}
+
+.hero h1{
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.btn{
+    padding:10px 25px;
+    border-radius:25px;
+    border:none;
+    cursor:pointer;
+    margin:5px;
+    font-weight:600;
+}
+
+.primary{
+    background:#ff4f81;
+    color:white;
+}
+
+.secondary{
+    background:white;
+    color:#ff4f81;
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:60px 8%;
+}
+
+.section-title{
+    margin-bottom:25px;
+}
+
+/* FILTER */
+
+.filter-btns button{
+    padding:8px 18px;
+    border-radius:20px;
+    border:none;
+    margin-right:10px;
+    cursor:pointer;
+}
+
+.filter-btns button.active{
+    background:#ff4f81;
+    color:white;
+}
+
+/* SERVICES GRID */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.service-card{
+    background:#6d273b;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.service-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:8px;
+    cursor: pointer;
+}
+
+/* STYLISTS */
+
+.stylists{
+    display:flex;
+    flex-wrap:wrap;
+    gap:40px;
+}
+
+.stylist{
+    text-align:center;
+}
+
+.stylist img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* TRENDING */
+
+.trending{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.trending img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* REVIEWS */
+
+.review{
+    margin-bottom:25px;
+}
+
+.review span{
+    color:gold;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    padding:40px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+        flex-direction:column;
+        background:#6d273b;
+        position:absolute;
+        top:60px;
+        right:0;
+        width:200px;
+        padding:20px;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .stylists{
+        justify-content:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Luxe Salon</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="nav">
+        <a href="salonhome.html">Home</a>
+        <a href="salonser.html" class="active">Services</a>
+        <a href="salonmem.html">Membership</a>
+        <div class="profile"><a href="salonmemb.html"></a></div>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Hair Cut & Hair Care Services</h1>
+        <p>Experience the latest trends with our expert stylists.</p>
+        <button class="btn primary" onclick="openPage('salonbooking.html')">Book Appointment</button>
+        <button class="btn secondary" onclick="openPage('salonmem.html')">Get Membership</button>
+    </div>
+</div>
+
+<!-- FILTER + SERVICES -->
+<section>
+    <h2 class="section-title">Filter Services</h2>
+
+    <div class="filter-btns">
+        <button class="active" onclick="filterServices('women', this)">Women</button>
+        <button onclick="filterServices('men', this)">Men</button>
+        <button onclick="filterServices('kids', this)">Kids</button>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card women">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" onclick="openPage('salonprh.html')">
+            <h3>Women's Hair Cut</h3>
+        </div>
+
+        <div class="service-card women">
+            <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df">
+            <h3>Hair Coloring</h3>
+        </div>
+
+        <div class="service-card men">
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+            <h3>Men's Hair Cut</h3>
+        </div>
+
+        <div class="service-card kids">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9">
+            <h3>Kids Hair Cut</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURED STYLISTS -->
+<section>
+    <h2 class="section-title">Featured Stylists</h2>
+    <div class="stylists">
+        <div class="stylist">
+            <img src="https://i.pravatar.cc/200?img=5">
+            <h4>Sophia Bennett</h4>
+        </div>
+        <div class="stylist">
+            <img src="https://i.pravatar.cc/200?img=12">
+            <h4>Ethan Carter</h4>
+        </div>
+        <div class="stylist">
+            <img src="https://i.pravatar.cc/200?img=20">
+            <h4>Olivia Harper</h4>
+        </div>
+    </div>
+</section>
+
+<!-- TRENDING -->
+<section>
+    <h2 class="section-title">Trending Hairstyles</h2>
+    <div class="trending">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section>
+    <h2 class="section-title">Customer Reviews</h2>
+
+    <div class="review">
+        <h4>Ava Thompson</h4>
+        <span>★★★★★</span>
+        <p>Amazing haircut experience!</p>
+    </div>
+
+    <div class="review">
+        <h4>Liam Davis</h4>
+        <span>★★★★☆</span>
+        <p>Great stylist but a bit pricey.</p>
+    </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Book Your Perfect Salon Appointment</h2>
+    <button class="btn primary">Book Appointment</button>
+    <button class="btn secondary">Get Membership</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <h3>Luxe Salon</h3>
+        <p>Luxury beauty & relaxation services.</p>
+    </div>
+    <div>
+        <h3>Home</h3>
+        <p>Services</p>
+        <p>Membership</p>
+    </div>
+    <div>
+        <h3>Contact</h3>
+        <p>+91 9876543210</p>
+        <p>luxesalon@email.com</p>
+    </div>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("nav").classList.toggle("active");
+}
+
+function filterServices(category, btn){
+
+    let cards = document.querySelectorAll(".service-card");
+    let buttons = document.querySelectorAll(".filter-btns button");
+
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    cards.forEach(card=>{
+        if(card.classList.contains(category)){
+            card.style.display="block";
+        } else{
+            card.style.display="none";
+        }
+    });
+}
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+</body>
+</html>

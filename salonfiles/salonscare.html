@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Care Services - Luxe Salon</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#5b2333;
+    color:white;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#6d273b;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff4f81;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+}
+
+nav a.active{
+    color:#ff4f81;
+}
+
+.profile{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:url('https://i.pravatar.cc/100') center/cover;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') center/cover no-repeat;
+    height:60vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.5);
+    padding:40px;
+    border-radius:10px;
+}
+
+.hero h1{
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    margin-bottom:20px;
+}
+
+.btn{
+    padding:10px 25px;
+    border-radius:25px;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
+    margin:5px;
+}
+
+.primary{
+    background:#ff4f81;
+    color:white;
+}
+
+.secondary{
+    background:white;
+    color:#ff4f81;
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:60px 8%;
+}
+
+.section-title{
+    margin-bottom:30px;
+}
+
+/* SERVICES GRID */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:25px;
+}
+
+.service-card{
+    background:#6d273b;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.service-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+/* PRICING */
+
+.pricing{
+    margin-top:40px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,0.3);
+    font-size:15px;
+}
+
+/* TESTIMONIALS */
+
+.testimonial{
+    margin-bottom:30px;
+}
+
+.stars{
+    color:gold;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    padding:40px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+}
+
+footer h3{
+    margin-bottom:10px;
+}
+
+footer p{
+    color:#aaa;
+    font-size:14px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:60px;
+        right:0;
+        background:#6d273b;
+        width:200px;
+        padding:20px;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .price-row{
+        flex-direction:column;
+        gap:5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Luxe Salon</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="nav">
+        <a href="salonhome.html">Home</a>
+        <a href="salonser.html" class="active">Services</a>
+        <a href="salonmem.html">Membership</a>
+        <div class="profile"><a href="salonmemb.html"></a></div>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Skin Care Treatments</h1>
+        <p>Achieve glowing, healthy skin with our expert treatments.</p>
+        <button class="btn primary" onclick="openPage('salonbooking.html')">Book Appointment</button>
+        <button class="btn secondary" onclick="openPage('salonmem.html')">Get Membership</button>
+    </div>
+</div>
+
+<!-- SKIN CARE SERVICES -->
+<section>
+    <h2 class="section-title">Skin Care Services</h2>
+
+    <div class="services">
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9">
+            <h4>Facial</h4>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6">
+            <h4>Clean-Up</h4>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+            <h4>Acne Treatment</h4>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e">
+            <h4>Anti-Aging</h4>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8">
+            <h4>Skin Brightening</h4>
+        </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="pricing">
+        <div class="price-row">
+            <span>Facial (60 mins)</span>
+            <span>$80</span>
+        </div>
+        <div class="price-row">
+            <span>Clean-Up (45 mins)</span>
+            <span>$50</span>
+        </div>
+        <div class="price-row">
+            <span>Acne Treatment (75 mins)</span>
+            <span>$100</span>
+        </div>
+        <div class="price-row">
+            <span>Anti-Aging (90 mins)</span>
+            <span>$120</span>
+        </div>
+        <div class="price-row">
+            <span>Skin Brightening (60 mins)</span>
+            <span>$90</span>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+    <h2 class="section-title">Customer Testimonials</h2>
+
+    <div class="testimonial">
+        <h4>Sophia Clark</h4>
+        <div class="stars">★★★★★</div>
+        <p>I had the most amazing facial at Luxe Salon! Highly recommend.</p>
+    </div>
+
+    <div class="testimonial">
+        <h4>Emma Bennett</h4>
+        <div class="stars">★★★★☆</div>
+        <p>The clean-up service was quick and effective.</p>
+    </div>
+
+    <div class="testimonial">
+        <h4>Olivia Carter</h4>
+        <div class="stars">★★★★★</div>
+        <p>The anti-aging treatment was fantastic!</p>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Book Your Perfect Salon Appointment</h2>
+    <p>Experience the ultimate beauty and relaxation.</p>
+    <button class="btn primary">Book Appointment</button>
+    <button class="btn secondary">Get Membership</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <h3>Luxe Salon</h3>
+        <p>Luxury beauty & relaxation services.</p>
+    </div>
+    <div>
+        <h3>Terms & Policies</h3>
+        <p>Terms of Service</p>
+        <p>Privacy Policy</p>
+    </div>
+    <div>
+        <h3>Contact</h3>
+        <p>+91 9876543210</p>
+        <p>luxesalon@email.com</p>
+    </div>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("nav").classList.toggle("active");
+}
+</script>
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+</body>
+</html>

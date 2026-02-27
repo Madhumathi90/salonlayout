@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Salon - Service</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#5a2431;
+    color:#fff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#4a1d28;
+    border:2px solid #ff2f6d;
+    border-radius:20px;
+    margin:15px;
+}
+
+.logo{
+    font-weight:bold;
+    color:#ff2f6d;
+    font-size:20px;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+.nav-links li{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-links li:hover{
+    color:#ff2f6d;
+}
+
+.profile{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:url("https://i.imgur.com/2DhmtJ4.png") center/cover;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+    padding:40px 80px;
+}
+
+/* Service Section */
+.service h1{
+    margin-bottom:15px;
+}
+
+.service p{
+    color:#ddd;
+    margin-bottom:20px;
+    max-width:700px;
+}
+
+.service-details{
+    display:flex;
+    gap:100px;
+    margin:20px 0 40px;
+}
+
+/* Benefits */
+.benefits{
+    background:#3a121b;
+    padding:25px;
+    border-radius:10px;
+}
+
+.benefit-item{
+    margin-bottom:20px;
+}
+
+/* Stylist Section */
+.stylist-section{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    margin-top:40px;
+}
+
+.stylist-info h3{
+    margin:10px 0;
+}
+
+.view-btn{
+    padding:8px 15px;
+    background:transparent;
+    border:1px solid #ff2f6d;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.stylist-img{
+    width:450px;
+    max-width:100%;
+    border-radius:10px;
+}
+
+.book-btn{
+    margin-top:40px;
+    padding:15px 30px;
+    font-size:18px;
+    background:#ff2f6d;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    color:#fff;
+    transition:.3s;
+}
+
+.book-btn:hover{
+    background:#ff4f85;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:992px){
+    .container{
+        padding:30px;
+    }
+
+    .stylist-section{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .service-details{
+        gap:40px;
+    }
+}
+
+@media(max-width:768px){
+    .nav-links{
+        position:absolute;
+        top:80px;
+        right:20px;
+        background:#4a1d28;
+        flex-direction:column;
+        padding:20px;
+        border-radius:10px;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .service-details{
+        flex-direction:column;
+        gap:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+    <div class="logo">💇 Luxe Salon</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li>Home</li>
+        <li>Services</li>
+        <li>Membership</li>
+    </ul>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="profile"></div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="container">
+
+    <!-- Service -->
+    <div class="service">
+        <h1>Precision Haircut</h1>
+        <p>
+            Experience the art of precision haircutting at Luxora. Our skilled stylists 
+            use advanced techniques to create a personalized look that complements your features and lifestyle.
+        </p>
+
+        <div class="service-details">
+            <div>
+                <strong>Duration</strong>
+                <p>60 minutes</p>
+            </div>
+            <div>
+                <strong>Price</strong>
+                <p>$85</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits -->
+    <h2>Benefits</h2>
+    <div class="benefits">
+        <div class="benefit-item">
+            <strong>Expert Stylists</strong>
+            <p>Trained in latest cutting techniques.</p>
+        </div>
+        <div class="benefit-item">
+            <strong>Personalized Consultation</strong>
+            <p>Customized haircut based on your hair type.</p>
+        </div>
+        <div class="benefit-item">
+            <strong>Relaxing Environment</strong>
+            <p>Modern and comfortable salon experience.</p>
+        </div>
+    </div>
+
+    <!-- Stylist -->
+    <h2 style="margin-top:40px;">Recommended Stylist</h2>
+    <div class="stylist-section">
+        <div class="stylist-info">
+            <h3>Sophia Bennett</h3>
+            <p>Senior Stylist</p>
+            <button class="view-btn">View Profile</button>
+        </div>
+
+        <img src="i7.jpg" class="stylist-img" alt="Stylist">
+    </div>
+
+    <button class="book-btn" onclick="openPage('salonbooking.html')">Book Appointment</button>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function bookAppointment(){
+    alert("Appointment Booking Feature Coming Soon!");
+}
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+</body>
+</html>

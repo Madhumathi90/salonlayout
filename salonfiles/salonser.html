@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Salon - Services</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#5a2431;
+    color:#fff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#4a1d28;
+    border:2px solid #ff2f6d;
+    border-radius:20px;
+    margin:15px;
+}
+
+.logo{
+    font-weight:bold;
+    color:#ff2f6d;
+    font-size:20px;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#ff4f81;
+}
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#ff4f81;
+}
+
+.login-btn{
+    background:#ff4f81;
+    padding:8px 20px;
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+}
+
+.profile{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:url("https://i.imgur.com/2DhmtJ4.png") center/cover;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* ================= GENERAL SECTION ================= */
+.section{
+    padding:40px 80px;
+}
+
+.section h2{
+    margin-bottom:20px;
+}
+
+/* ================= GRID ================= */
+.grid-4{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.card p{
+    margin-top:8px;
+}
+
+/* Circular Stylist */
+.circle-card{
+    text-align:center;
+}
+
+.circle-card img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.circle-card h4{
+    margin-top:10px;
+}
+
+.small-text{
+    color:#ccc;
+    font-size:14px;
+}
+
+/* ================= CTA ================= */
+.cta{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.cta h1{
+    margin-bottom:10px;
+}
+
+.cta p{
+    color:#ddd;
+    margin-bottom:25px;
+}
+
+.btn{
+    padding:12px 25px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    margin:10px;
+    transition:.3s;
+}
+
+.primary{
+    background:#ff2f6d;
+    color:#fff;
+}
+
+.primary:hover{
+    background:#ff4f85;
+}
+
+.secondary{
+    background:#fff;
+    color:#ff2f6d;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background:#1e1e1e;
+    padding:50px 80px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer h4{
+    margin-bottom:15px;
+}
+
+.footer p{
+    color:#bbb;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:40px;
+    color:#aaa;
+    font-size:13px;
+    border-top:1px solid #444;
+    padding-top:20px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1100px){
+    .grid-4{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        padding:15px 20px;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:80px;
+        right:20px;
+        background:#4a1d28;
+        flex-direction:column;
+        padding:20px;
+        border-radius:10px;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .section{
+        padding:30px 20px;
+    }
+
+    .grid-3{
+        grid-template-columns:1fr;
+    }
+
+    .grid-4{
+        grid-template-columns:1fr;
+    }
+
+    .footer{
+        padding:40px 20px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">💇 Luxe Salon</div>
+
+   <nav id="nav">
+        <a href="salonhome.html">Home</a>
+        <a href="salonser.html">Services</a>
+        <a href="salonmem.html">Membership</a>
+        <button class="login-btn" onclick="openPage('salonlogin.html')">Login</button>
+    </nav>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="profile"></div>
+</div>
+
+<!-- OUR SERVICES -->
+<div class="section">
+    <h2>Our Services</h2>
+    <div class="grid-4">
+        <div class="card"><img src="madhu/i1.jpg"><p>Hair</p></div>
+        <div class="card"><img src="madhu/i2.jpg"><p>Facial</p></div>
+        <div class="card"><img src="madhu/i3.jpg"><p>Spa</p></div>
+        <div class="card"><img src="madhu/i4.jpg"><p>Makeup</p></div>
+    </div>
+</div>
+
+<!-- FEATURED STYLISTS -->
+<div class="section">
+    <h2>Featured Stylists</h2>
+    <div class="grid-3">
+        <div class="circle-card">
+            <img src="madhu/i8.jpg">
+            <h4>Sophia Bennett</h4>
+            <p class="small-text">Specializes in women's cuts</p>
+        </div>
+        <div class="circle-card">
+            <img src="madhu/i9.jpg">
+            <h4>Ethan Carter</h4>
+            <p class="small-text">Men's grooming expert</p>
+        </div>
+        <div class="circle-card">
+            <img src="madhu/i10.jpg">
+            <h4>Olivia Harper</h4>
+            <p class="small-text">Color & treatment specialist</p>
+        </div>
+    </div>
+</div>
+
+<!-- POPULAR HAIRSTYLES -->
+<div class="section">
+    <h2>Popular Hairstyles</h2>
+    <div class="grid-3">
+        <div class="card"><img src="https://i.imgur.com/n0XH3yF.jpg"><p>Bob Cut</p></div>
+        <div class="card"><img src="https://i.imgur.com/oM0W1pV.jpg"><p>Layered Hair</p></div>
+        <div class="card"><img src="https://i.imgur.com/dmbK5jU.jpg"><p>Pixie Cut</p></div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+    <h1>Book Your Perfect Salon Appointment</h1>
+    <p>Experience the ultimate beauty and relaxation.</p>
+    <button class="btn primary" onclick="book()">Book Appointment</button>
+    <button class="btn secondary">Get Membership</button>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <div class="footer-grid">
+        <div>
+            <h4 style="color:#ff2f6d;">Luxe Salon</h4>
+            <p>Follow us on social media</p>
+        </div>
+        <div>
+            <h4>Terms & Policies</h4>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+        <div>
+            <h4>Home</h4>
+            <p>Service</p>
+            <p>Membership</p>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <p>+234 8089466435</p>
+            <p>agencycr@gmail.com</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        Copyright © Luxe Salon 2026. All rights reserved.
+    </div>
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function book(){
+    alert("Redirecting to Booking Page...");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Salon - Confirmation</title>
+</head>
+<style>
+    /* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  background: #3a0d0d;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff69b4;
+}
+
+/* Success Screen */
+.success-container {
+  background: #4a1a1a;
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.success-container h2 {
+  margin-bottom: 20px;
+}
+
+.checkmark {
+  font-size: 4rem;
+  color: #4CAF50;
+  background: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  padding: 20px;
+}
+
+/* Confirmation Screen */
+.confirmation-container {
+  background: #4a1a1a;
+  color: #fff;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.confirmation-container h3 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.view-btn {
+  background: #ff69b4;
+  color: #fff;
+}
+
+.view-btn:hover {
+  background: #ff85c1;
+}
+
+.home-btn {
+  background: #d8a7ff;
+  color: #fff;
+}
+
+.home-btn:hover {
+  background: #c58aff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+</style>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Luxe Salon</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Membership</a></li>
+      <li><a href="#"><i class="fas fa-user"></i></a></li>
+    </ul>
+  </nav>
+
+  <!-- Success Screen -->
+  <section class="success-container">
+    <h2>Appointment Booked Successfully</h2>
+    <div class="checkmark">
+      ✓
+    </div>
+  </section>
+
+  <!-- Detailed Confirmation -->
+  <section class="confirmation-container">
+    <h3>Your appointment has been successfully booked. Here are the details:</h3>
+
+    <div class="detail-item">
+      <span>Booking ID:</span>
+      <span id="booking-id">#123456</span>
+    </div>
+
+    <div class="detail-item">
+      <span>Service:</span>
+      <span id="service">Haircut & Style</span>
+    </div>
+
+    <div class="detail-item">
+      <span>Stylist:</span>
+      <span id="stylist">Ava Harper</span>
+    </div>
+
+    <div class="detail-item">
+      <span>Date & Time:</span>
+      <span id="datetime">July 20, 2024, 2:00 PM</span>
+    </div>
+
+    <div class="buttons">
+      <button class="btn view-btn">View My Bookings</button>
+      <button class="btn home-btn" onclick="openPage('salonhome.html')">Back to Home</button>
+    </div>
+  </section>
+
+  <script>
+        // Example: button actions
+document.querySelector(".view-btn").addEventListener("click", () => {
+  alert("Redirecting to your bookings...");
+  // window.location.href = "bookings.html"; // Uncomment for real navigation
+});
+
+document.querySelector(".home-btn").addEventListener("click", () => {
+  alert("Going back to home...");
+  // window.location.href = "index.html"; // Uncomment for real navigation
+});
+
+  </script>
+
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+</body>
+</html>

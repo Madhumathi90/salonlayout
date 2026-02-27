@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Salon</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#5b2333;
+    color:#fff;
+}
+
+/* ================= NAVBAR ================= */
+
+header{
+    background:#6d273b;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff4f81;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#ff4f81;
+}
+
+.login-btn{
+    background:#ff4f81;
+    padding:8px 20px;
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    background:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9') center/cover no-repeat;
+    height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.5);
+    padding:40px;
+    border-radius:10px;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    margin-bottom:20px;
+}
+
+.btn{
+    padding:10px 25px;
+    border-radius:25px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    margin:5px;
+}
+
+.primary{
+    background:#ff4f81;
+    color:#fff;
+}
+
+.secondary{
+    background:#fff;
+    color:#ff4f81;
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+    padding:60px 8%;
+}
+
+.section-title{
+    margin-bottom:30px;
+    font-size:28px;
+}
+
+/* SERVICES */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#6d273b;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:8px;
+    cursor: pointer;
+}
+
+/* WHY CHOOSE */
+
+.why{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.why-card{
+    background:#fff;
+    color:#333;
+    padding:20px;
+    border-radius:8px;
+}
+
+/* TESTIMONIAL */
+
+.testimonial{
+    background:#fff;
+    color:#333;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    padding:40px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+}
+
+footer h3{
+    margin-bottom:10px;
+}
+
+footer p{
+    font-size:14px;
+    color:#ccc;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    width:90%;
+    max-width:400px;
+    color:#333;
+}
+
+.modal-content input, .modal-content select{
+    width:100%;
+    padding:8px;
+    margin:10px 0;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+    nav{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:60px;
+        right:0;
+        background:#6d273b;
+        width:200px;
+        padding:20px;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Luxe Salon</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="nav">
+        <a href="salonhome.html">Home</a>
+        <a href="salonser.html">Services</a>
+        <a href="salonmem.html">Membership</a>
+        <button class="login-btn" onclick="openPage('salonlogin.html')">Login</button>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Book Your Perfect Salon Appointment</h1>
+        <p>Experience luxury beauty treatments from expert stylists.</p>
+        <button class="btn primary" onclick="openModal()">Book Appointment</button>
+        <button class="btn secondary" onclick="openPage('salonmem.html')">Get Membership</button>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section>
+    <h2 class="section-title">Our Services</h2>
+    <div class="services">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e" onclick="openPage('salonhcare.html')">
+            <h3>Hair</h3>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" onclick="openPage('salonscare.html')">
+            <h3>Facial</h3>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6" onclick="openPage('salonspa.html')">
+            <h3>Spa</h3>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8" onclick="openPage('salonmakeup1.html')">
+            <h3>Makeup</h3>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section>
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="why">
+        <div class="why-card">Expert Stylists</div>
+        <div class="why-card">Affordable Pricing</div>
+        <div class="why-card">Hygienic Environment</div>
+        <div class="why-card">Easy Booking</div>
+    </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+    <h2 class="section-title">Testimonials</h2>
+    <div class="testimonial">
+        ⭐⭐⭐⭐⭐ <br><br>
+        I had an amazing experience at Luxe Salon! Highly recommended.
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Book Your Perfect Salon Appointment</h2>
+    <button class="btn primary" onclick="openModal()">Book Appointment</button>
+    <button class="btn secondary">Get Membership</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div>
+        <h3>Luxe Salon</h3>
+        <p>Luxury beauty & relaxation services.</p>
+    </div>
+    <div>
+        <h3>Terms</h3>
+        <p>Privacy Policy</p>
+        <p>Terms of Service</p>
+    </div>
+    <div>
+        <h3>Contact</h3>
+        <p>+91 9876543210</p>
+        <p>luxesalon@email.com</p>
+    </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Book Appointment</h3>
+        <form id="bookingForm">
+            <input type="text" id="name" placeholder="Your Name">
+            <div class="error" id="nameError"></div>
+
+            <input type="email" id="email" placeholder="Your Email">
+            <div class="error" id="emailError"></div>
+
+            <select id="service">
+                <option value="">Select Service</option>
+                <option>Hair</option>
+                <option>Facial</option>
+                <option>Spa</option>
+                <option>Makeup</option>
+            </select>
+            <div class="error" id="serviceError"></div>
+
+            <button type="submit" class="btn primary">Submit</button>
+            <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("nav").classList.toggle("active");
+}
+
+function openModal(){
+    document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let isValid=true;
+
+    let name=document.getElementById("name").value.trim();
+    let email=document.getElementById("email").value.trim();
+    let service=document.getElementById("service").value;
+
+    document.getElementById("nameError").innerText="";
+    document.getElementById("emailError").innerText="";
+    document.getElementById("serviceError").innerText="";
+
+    if(name===""){
+        document.getElementById("nameError").innerText="Name is required";
+        isValid=false;
+    }
+
+    let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(emailPattern)){
+        document.getElementById("emailError").innerText="Enter valid email";
+        isValid=false;
+    }
+
+    if(service===""){
+        document.getElementById("serviceError").innerText="Select a service";
+        isValid=false;
+    }
+
+    if(isValid){
+        alert("Appointment Booked Successfully!");
+        closeModal();
+        document.getElementById("bookingForm").reset();
+    }
+});
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+<script>
+    function openPage(Page){
+ window.location.href=Page;
+    }
+</script>
+</body>
+</html>

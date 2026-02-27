@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Salon Login</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #e75480;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+   /* Logo */
+.logo{
+    font-weight:bold;
+    color:purple;
+    margin-bottom:20px;
+}
+
+    h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #000;
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e75480;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #e75480;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #d1436f;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .preview {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .preview img {
+      max-width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 16px;
+      }
+      input, button {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo -->
+     <div class="logo">💇 Luxe Salon</div>
+
+    <!-- Headline -->
+    <h2>WORLD'S LAST MINUTE ORDERS</h2>
+    <p>Login or Sign Up</p>
+
+    <!-- Input -->
+    <input type="text" id="phone" placeholder="Enter Your Phone number">
+    <div class="error" id="errorMsg">Please enter a valid phone number.</div>
+
+    <!-- Button -->
+    <button id="loginBtn" onclick="openPage('salonotpv.html')">Continue</button>
+
+    <!-- Preview Image -->
+    
+  </div>
+
+  <script>
+    const phoneInput = document.getElementById('phone');
+    const loginBtn = document.getElementById('loginBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const preview = document.getElementById('preview');
+
+    loginBtn.addEventListener('click', () => {
+      const phone = phoneInput.value.trim();
+      const phoneRegex = /^[0-9]{10}$/; // 10-digit validation
+
+      if (!phoneRegex.test(phone)) {
+        errorMsg.style.display = 'block';
+        preview.style.display = 'none';
+      } else {
+        errorMsg.style.display = 'none';
+        preview.style.display = 'block';
+      }
+    });
+  </script>
+
+  <script>
+        function openPage(Page){
+            window.location.href=Page;
+        }
+    </script>
+</body>
+</html>

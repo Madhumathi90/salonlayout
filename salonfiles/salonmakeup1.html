@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Salon</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    /* GENERAL */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4a1f2a;
+  color: #fff;
+  padding: 1rem;
+}
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+.nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  background: url('hero.jpg') center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+.btn {
+  background: #ff4081;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.btn.secondary {
+  background: #4a1f2a;
+}
+
+/* SERVICES */
+.services {
+  padding: 2rem;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+/* ARTISTS */
+.artists {
+  background: #4a1f2a;
+  color: #fff;
+  padding: 2rem;
+}
+.artist-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.artist-card {
+    background: #4a1f2a;
+  color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  width: 200px;
+  text-align: center;
+}
+
+/* BEFORE & AFTER */
+.before-after {
+  padding: 2rem;
+  text-align: center;
+}
+.comparison {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+.comparison img {
+  width: 250px;
+  border-radius: 8px;
+}
+
+/* CTA */
+.cta {
+   background: white;
+  text-align: center;
+  padding: 2rem;
+}
+.cta-buttons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* FOOTER */
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 2rem;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-around;
+}
+.footer a {
+  color: #fff;
+  text-decoration: none;
+}
+.footer .copyright {
+  text-align: center;
+  margin-top: 1rem;
+  border-top: 1px solid #555;
+  padding-top: 1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+  }
+  .nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  .comparison {
+    flex-direction: column;
+  }
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+</style>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">Luxe Salon</div>
+    <nav class="nav">
+      <ul>
+        <li><a href="salonhome.html">Home</a></li>
+        <li><a href="salonser.html">Services</a></li>
+        <li><a href="salonmem.html">Membership</a></li>
+      </ul>
+    </nav>
+    <div class="profile-icon">
+      <img src="profile.png" alt="Profile" />
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Professional Makeup Services</h1>
+      <p>Enhance your natural beauty with our expert makeup artists. From bridal to everyday looks, we create stunning, long-lasting makeup tailored to your style and preferences.</p>
+      <button class="btn" onclick="openPage('salonbooking.html')">Book Appointment</button>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <h2>Our Makeup Services</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>Bridal Makeup</h3>
+        <p>Includes consultation, trial, and wedding day application.</p>
+        <p><strong>$450</strong> | 3 hrs | Classic, Glamorous, Natural</p>
+        <button class="btn" onclick="openPage('salonbooking.html')">Book Now</button>
+      </div>
+      <div class="service-card">
+        <h3>Party Makeup</h3>
+        <p>Perfect for birthdays, galas, and special occasions.</p>
+        <p><strong>$200</strong> | 1.5 hrs | Bold, Chic, Trendy</p>
+        <button class="btn" onclick="openPage('salonbooking.html')">Book Now</button>
+      </div>
+      <div class="service-card">
+        <h3>Engagement Makeup</h3>
+        <p>Flawless look for engagement photos.</p>
+        <p><strong>$300</strong> | 2 hrs | Romantic, Soft Glam, Natural</p>
+        <button class="btn" onclick="openPage('salonbooking.html')">Book Now</button>
+      </div>
+      <div class="service-card">
+        <h3>Natural Makeup</h3>
+        <p>Subtle and refined everyday look.</p>
+        <p><strong>$150</strong> | 1 hr | Minimalist, Fresh, Radiant</p>
+        <button class="btn"onclick="openPage('salonbooking.html')" >Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTISTS -->
+  <section class="artists">
+    <h2>Meet Our Makeup Artists</h2>
+    <div class="artist-grid">
+      <div class="artist-card">
+        <h3>Sophia Bennett</h3>
+        <p>⭐ 4.9 (120 reviews)</p>
+      </div>
+      <div class="artist-card">
+        <h3>Olivia Carter</h3>
+        <p>⭐ 4.8 (95 reviews)</p>
+      </div>
+      <div class="artist-card">
+        <h3>Isabella Hayes</h3>
+        <p>⭐ 4.7 (110 reviews)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER -->
+  <section class="before-after">
+    <h2>Before & After</h2>
+    <div class="comparison">
+      <div class="before">
+        <img src="i5.jpg" alt="Before Makeup">
+        <p>Before</p>
+      </div>
+      <div class="after">
+        <img src="i6.jpg" alt="After Makeup">
+        <p>After</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section id="membership" class="cta">
+    <h2>Book Your Perfect Salon Appointment</h2>
+    <p>Experience the ultimate in beauty and relaxation with our expert team and luxurious treatments.</p>
+    <div class="cta-buttons">
+      <button class="btn" onclick="openPage('salonbooking.html')">Book Appointment</button>
+      <button class="btn secondary" onclick="openPage('salonmem.html')">Get Membership</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <div>
+        <h4>Terms & Policies</h4>
+        <a href="#">Terms of Service</a><br>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="#">Home</a><br>
+        <a href="#services">Service</a><br>
+        <a href="#membership">Membership</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>(+234) 8089466435</p>
+        <p>agencycr@gmail.com</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <p>FB | TW | IG | IN</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>Copyright, Luxe Salon 2022. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Example: Add interactivity for booking buttons
+document.querySelectorAll(".btn").forEach(button => {
+  button.addEventListener("click", () => {
+    alert("Booking feature coming soon!");
+  });
+});
+
+  </script>
+
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+</body>
+</html>

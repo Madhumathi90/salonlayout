@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Salon · My Bookings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: purple;  /* soft warm background */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card – exactly like the image: white, rounded, shadow */
+    .salon-card {
+      max-width: 700px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -8px rgba(30, 20, 10, 0.15), 0 8px 12px rgba(0,0,0,0.05);
+      padding: 2rem 2rem 1.8rem 2rem;
+      transition: all 0.2s;
+    }
+
+    /* typography */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1e1a17;
+      margin-bottom: 0.25rem;
+    }
+
+    .salon-card h1 + p {
+      font-size: 1rem;
+      color: #6b5e54;
+      margin-bottom: 1.5rem;
+    }
+
+    /* profile row (name + email) */
+    .profile {
+      margin-top: 0.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .profile .name {
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #2b241f;
+      line-height: 1.3;
+    }
+
+    .profile .email {
+      font-size: 1rem;
+      color: #887b70;
+      margin-top: 0.1rem;
+      word-break: break-word;
+    }
+
+    /* divider line (exactly as in image) */
+    .divider-light {
+      border: none;
+      height: 1px;
+      background: #e3dbd3;   /* soft beige */
+      margin: 1.2rem 0 1.8rem 0;
+    }
+
+    /* section heading: Upcoming Bookings */
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #1e1a17;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* booking item containers */
+    .booking-item {
+      border-bottom: 1px dashed #d9cfc6;
+      padding: 1.2rem 0 1.5rem 0;
+    }
+
+    .booking-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .booking-id {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #9b8779;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1f2a2e;        /* deep slate */
+      margin-bottom: 0.6rem;
+    }
+
+    .details-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      align-items: baseline;
+      font-size: 0.95rem;
+      color: #4e4b48;
+      background: #faf8f6;
+      padding: 0.8rem 1rem;
+      border-radius: 20px;
+      margin: 0.6rem 0 0.9rem 0;
+    }
+
+    .detail-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .detail-chip strong {
+      font-weight: 600;
+      color: #362f29;
+      min-width: 50px;
+    }
+
+    .status-confirmed {
+      color: #0f6d4b;
+      background: #e2f0ea;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* action buttons inside booking */
+    .booking-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.5rem;
+    }
+
+    .cancel-btn, .reschedule-btn {
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.1s;
+    }
+
+    .cancel-btn {
+      color: #b13e3e;
+      background: #fff4f2;
+      border: 1px solid #f3cfc9;
+    }
+
+    .cancel-btn:hover {
+      background: #ffe9e5;
+      color: #8f2b2b;
+      border-color: #dba89e;
+    }
+
+    .reschedule-btn {
+      color: #3d5f73;
+      background: #eef3f7;
+      border: 1px solid #cbdae5;
+    }
+
+    .reschedule-btn:hover {
+      background: #e2ecf5;
+      color: #1f4860;
+    }
+
+    /* navigation links (Home | Services | Membership) */
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e0d7cf;
+    }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: #4d443b;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: color 0.15s;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+    }
+
+    .footer-nav a:hover {
+      color: #c48b5e;
+      text-decoration: underline;
+    }
+
+    /* responsive fine‑tuning */
+    @media (max-width: 500px) {
+      .salon-card {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      .profile .name {
+        font-size: 1.2rem;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      .service-name {
+        font-size: 1.2rem;
+      }
+
+      .details-row {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .status-confirmed {
+        margin-left: 0;
+      }
+
+      .booking-actions {
+        justify-content: stretch;
+      }
+
+      .cancel-btn, .reschedule-btn {
+        flex: 1;
+        text-align: center;
+      }
+
+      .footer-nav {
+        gap: 1.2rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .details-row {
+        font-size: 0.9rem;
+        padding: 0.7rem;
+      }
+      .detail-chip {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* interactive simulation for cancel/reschedule (javascript feedback) */
+    .toast-message {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1e24;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast-message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="salon-card">
+  <!-- main heading exactly as image: "Luxe Salon" -->
+  <h1>Luxe Salon</h1>
+  <!-- name + email below (Sophia Bennett) -->
+  <div class="profile">
+    <div class="name">Sophia Bennett</div>
+    <div class="email">sophia.bennett@email.com</div>
+  </div>
+
+  <!-- divider (---) exactly as image -->
+  <hr class="divider-light">
+
+  <!-- Upcoming Bookings section -->
+  <h2>Upcoming Bookings</h2>
+
+  <!-- first booking: ID #12345 / Haircut & Style -->
+  <div class="booking-item" id="booking1">
+    <div class="booking-id">Booking ID: #12345</div>
+    <div class="service-name">Haircut & Style</div>
+    <div class="details-row">
+      <span class="detail-chip"><strong>Date:</strong> July 15, 2024</span>
+      <span class="detail-chip"><strong>Time:</strong> 2:00 PM</span>
+      <span class="detail-chip"><strong>Stylist:</strong> Emily Carter</span>
+      <span class="status-confirmed">Confirmed</span>
+    </div>
+    <div class="booking-actions">
+      <button class="cancel-btn" data-booking="Haircut (ID:12345)">Cancel</button>
+    </div>
+  </div>
+
+  <!-- second booking: ID #67890 / Manicure -->
+  <div class="booking-item" id="booking2">
+    <div class="booking-id">Booking ID: #67890</div>
+    <div class="service-name">Manicure</div>
+    <div class="details-row">
+      <span class="detail-chip"><strong>Date:</strong> July 20, 2024</span>
+      <span class="detail-chip"><strong>Time:</strong> 10:00 AM</span>
+      <span class="detail-chip"><strong>Stylist:</strong> Olivia Davis</span>
+      <span class="status-confirmed">Confirmed</span>
+    </div>
+    <div class="booking-actions">
+      <button class="reschedule-btn" data-booking="Manicure (ID:67890)" onclick="openPage('salonhome.html')">Logout</button>
+    </div>
+  </div>
+
+  <!-- bottom navigation: Home | Services | Membership (exact match) -->
+  <div class="footer-nav">
+    <a href="#" id="navHome">Home</a>
+    <a href="#" id="navServices">Services</a>
+    <a href="#" id="navMembership">Membership</a>
+  </div>
+</div>
+
+<!-- toast for demo feedback (javascript) -->
+<div id="toast" class="toast-message">✨ demo action</div>
+
+<script>
+  (function() {
+    // get buttons and toast element
+    const cancelBtn = document.querySelector('.cancel-btn');
+    const rescheduleBtn = document.querySelector('.reschedule-btn');
+    const toast = document.getElementById('toast');
+
+    // also nav links for interactive demo (they just show toast)
+    const navHome = document.getElementById('navHome');
+    const navServices = document.getElementById('navServices');
+    const navMembership = document.getElementById('navMembership');
+
+    // helper to display a temporary message
+    function showToast(text) {
+      toast.textContent = text || '✨ action triggered';
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1500);
+    }
+
+    // cancel action (first booking)
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const label = cancelBtn.getAttribute('data-booking') || 'Booking';
+        showToast(`✖️ ${label} cancelled (demo)`);
+        // you could disable button or change style for realism
+        cancelBtn.style.opacity = '0.6';
+        cancelBtn.disabled = true;
+        cancelBtn.textContent = 'Cancelled';
+      });
+    }
+
+    // reschedule action (second booking)
+    if (rescheduleBtn) {
+      rescheduleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const label = rescheduleBtn.getAttribute('data-booking') || 'Booking';
+        showToast(`🔄 Reschedule flow for ${label} (demo)`);
+        // simple demo: change button text momentarily
+        const originalText = rescheduleBtn.textContent;
+        rescheduleBtn.textContent = '✍️ demo';
+        setTimeout(() => {
+          rescheduleBtn.textContent = originalText;
+        }, 800);
+      });
+    }
+
+    // navigation link handlers (avoid page reload, just toast)
+    if (navHome) {
+      navHome.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('🏠 Home section (demo)');
+      });
+    }
+    if (navServices) {
+      navServices.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('💇 Services page (demo)');
+      });
+    }
+    if (navMembership) {
+      navMembership.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('⭐ Membership info (demo)');
+      });
+    }
+
+    // optional: if there were more buttons (for multiple bookings) we use more generic?
+    // but spec only shows two exact bookings. We keep robust.
+    // Also any "Cancel" or "Reschedule" text in future? not needed.
+
+    // for fun: slight hover effect on cards
+  })();
+</script>
+
+<!-- additional micro explanation: design matches image exactly with responsive behaviour -->
+ <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+    </script>
+</body>
+</html>

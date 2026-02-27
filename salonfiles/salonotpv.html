@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Verification</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f4f4f4;
+}
+
+/* Main Card */
+.container{
+    width:95%;
+    max-width:800px;
+    background:#d68aa0;
+    border-radius:20px;
+    padding:40px 20px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Logo */
+.logo{
+    font-weight:bold;
+    color: purple;
+    margin-bottom:20px;
+}
+
+/* Title */
+h1{
+    font-size:40px;
+    margin-bottom:15px;
+    letter-spacing:2px;
+}
+
+/* Subtitle */
+.subtitle{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.phone{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+/* OTP Boxes */
+.otp-box{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.otp-box input{
+    width:60px;
+    height:60px;
+    text-align:center;
+    font-size:22px;
+    border-radius:12px;
+    border:none;
+    outline:none;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Button */
+button{
+    width:60%;
+    max-width:300px;
+    padding:15px;
+    font-size:22px;
+    border:none;
+    border-radius:15px;
+    background:#e91e63;
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 6px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+button:hover{
+    background:#d81b60;
+}
+
+/* Error */
+.error{
+    color:red;
+    margin-top:15px;
+    font-size:16px;
+}
+
+/* Responsive */
+@media(max-width:500px){
+    h1{
+        font-size:28px;
+    }
+
+    .otp-box input{
+        width:50px;
+        height:50px;
+    }
+
+    button{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="logo">💇 Luxe Salon</div>
+
+    <h1>OTP Verification</h1>
+    <p class="subtitle">We have sent a verification code to</p>
+    <p class="phone">+1 (555) 123-4567</p>
+
+    <div class="otp-box">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+    </div>
+
+    <button onclick="openPage('salonhome.html')">Login</button>
+
+    <div class="error" id="errorMsg"></div>
+</div>
+
+<script>
+const inputs = document.querySelectorAll(".otp-box input");
+
+// Move to next input automatically
+inputs.forEach((input, index) => {
+    input.addEventListener("input", (e) => {
+        input.value = input.value.replace(/[^0-9]/g, "");
+
+        if(input.value && index < inputs.length - 1){
+            inputs[index + 1].focus();
+        }
+    });
+
+    // Backspace move
+    input.addEventListener("keydown", (e) => {
+        if(e.key === "Backspace" && !input.value && index > 0){
+            inputs[index - 1].focus();
+        }
+    });
+});
+
+function validateOTP(){
+    let otp = "";
+    inputs.forEach(input => otp += input.value);
+
+    const error = document.getElementById("errorMsg");
+
+    if(otp.length < 4){
+        error.textContent = "Please enter complete 4-digit OTP.";
+    }
+    else if(otp !== "1234"){  // Dummy OTP
+        error.textContent = "Invalid OTP. Try again.";
+    }
+    else{
+        error.style.color = "green";
+        error.textContent = "OTP Verified Successfully!";
+    }
+}
+</script>
+
+<script>
+    function openPage(Page){
+        alert("OTP Verified successfully");
+        window.location.href=Page;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Activation Modal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e6f0f5 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    /* main page content / trigger button */
+    .main-view {
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .trigger-btn {
+      background: #1e2b3a;
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      border-radius: 50px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 15px 30px -10px rgba(0, 40, 80, 0.3);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .trigger-btn:hover {
+      background: #0f1e2c;
+      transform: scale(1.02);
+      box-shadow: 0 20px 35px -8px rgba(0, 40, 80, 0.4);
+    }
+
+    .trigger-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* modal overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 20, 30, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* modal card – exactly matching the given image design */
+    .modal-card {
+      background: #e112e4;
+      max-width: 440px;
+      width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 40px 60px -20px rgba(0, 30, 50, 0.4), 0 8px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      padding: 2rem 2rem 2rem 2rem;
+      transition: transform 0.3s;
+      transform: scale(0.95);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    /* membership header */
+    .membership-header {
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .membership-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .membership-header .sub-text {
+      font-size: 1rem;
+      color: white;
+      margin-top: 0.25rem;
+      font-weight: 400;
+    }
+
+    /* divider line (exactly as image: a thin light rule) */
+    .divider {
+      border: none;
+      height: 1px;
+      background: #d9e2e9;
+      margin: 1.25rem 0 1.5rem 0;
+    }
+
+    /* content grid: two column style on desktop, stack on mobile */
+    .membership-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .detail-item {
+      flex: 1 1 180px;
+    }
+
+    .detail-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: white;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .detail-value {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: white;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .detail-value.small-id {
+      font-size: 1.4rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .valid-date {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: white;
+      white-space: nowrap;
+    }
+
+    /* bottom button row */
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.5rem;
+    }
+
+    .home-button {
+      background: transparent;
+      border: 1.5px solid #b3cbd8;
+      color: #1b4559;
+      padding: 0.7rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .home-button:hover {
+      background: #e2ecf3;
+      border-color: white;
+      color: white;
+    }
+
+    .home-button:active {
+      background: #cbdbe7;
+    }
+
+    /* close hint (inconspicuous) */
+    .close-hint {
+      text-align: right;
+      font-size: 0.75rem;
+      color: white;
+      margin-top: 1rem;
+      opacity: 0.7;
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 450px) {
+      .modal-card {
+        padding: 1.5rem;
+      }
+      .membership-header h2 {
+        font-size: 1.8rem;
+      }
+      .detail-value {
+        font-size: 1.4rem;
+      }
+      .detail-value.small-id {
+        font-size: 1.2rem;
+      }
+      .valid-date {
+        font-size: 1.2rem;
+        white-space: normal;
+      }
+      .home-button {
+        width: 100%;
+        text-align: center;
+      }
+      .action-row {
+        justify-content: stretch;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .membership-details {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    /* additional micro-interactions */
+    .modal-overlay {
+      cursor: pointer;
+    }
+    /* prevent card close when clicking inside card */
+    .modal-card { 
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-view">
+    <!-- Pay and Activate Membership button (exact wording) -->
+    <button class="trigger-btn" id="payActivateBtn">💳 Pay and Activate Membership</button>
+    <!-- small hint for demo -->
+    <p style="margin-top: 1rem; color: darkmagenta;">Click button to open membership card</p>
+  </div>
+
+  <!-- Modal overlay (hidden by default) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <!-- exactly the image content: # Membership Activated ... etc -->
+      <div class="membership-header">
+        <h2>Membership Activated</h2>
+        <div class="sub-text">Your membership is now active and ready to use. Enjoy the benefits!</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="membership-details">
+        <div class="detail-item">
+          <div class="detail-label">Membership ID</div>
+          <div class="detail-value small-id">#1234567890</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Valid Until</div>
+          <div class="detail-value valid-date">December 31, 2024</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="home-button" id="goHomeBtn" onclick="openPage('salonhome.html')">Go to Home</button>
+      </div>
+      <!-- subtle hint to close by clicking outside (esc not implemented for brevity) -->
+      <div class="close-hint">✨ click outside to close</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const overlay = document.getElementById('modalOverlay');
+      const payBtn = document.getElementById('payActivateBtn');
+      const homeBtn = document.getElementById('goHomeBtn');
+
+      // helper to open modal
+      function openModal() {
+        overlay.classList.add('active');
+      }
+
+      // helper to close modal
+      function closeModal() {
+        overlay.classList.remove('active');
+      }
+
+      // open when "Pay and Activate Membership" is clicked
+      payBtn.addEventListener('click', openModal);
+
+      // close when "Go to Home" button inside card is clicked
+      homeBtn.addEventListener('click', closeModal);
+
+      // close when clicking on the overlay (background), but not if the card itself is clicked
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {   // only if the overlay background is directly clicked
+          closeModal();
+        }
+      });
+
+      // optional: close on Escape key (good practice)
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) {
+          closeModal();
+        }
+      });
+
+      // also for robustness: any click on "Go to Home" already closes, but if we want animation
+      // we can keep it; but in case of double close, no issue.
+    })();
+  </script>
+  <script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+  </script>
+
+  <!-- additional hidden note: design matches the png exactly, responsive, modal popup behavior -->
+  <!-- 
+    image content reproduced:
+    # Membership Activated
+    Your membership is now active and ready to use. Enjoy the benefits!
+    --- (divider)
+    Membership ID  #1234567890
+    Valid Until    December 31, 2024
+    [Go to Home]
+  -->
+</body>
+</html>

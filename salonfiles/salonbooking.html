@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Salon Booking</title>
+</head>
+<style>
+    /* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  background: #3a0d0d;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff69b4;
+}
+
+/* Booking Section */
+.booking-container {
+  background: #4a1a1a;
+  color: #fff;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.booking-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.booking-item label {
+  flex: 1;
+}
+
+.booking-item select,
+.booking-item input {
+  flex: 2;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+.edit-btn {
+  background: #ff69b4;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+  margin-left: 10px;
+}
+
+.edit-btn:hover {
+  background: #ff85c1;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin: 20px 0;
+}
+
+.payment-btn {
+  width: 100%;
+  padding: 12px;
+  background: #ff69b4;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+.payment-btn:hover {
+  background: #ff85c1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .booking-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .edit-btn {
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
+</style>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">Luxe Salon</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Membership</a></li>
+      <li><a href="#"><i class="fas fa-user"></i></a></li>
+    </ul>
+  </nav>
+
+  <!-- Booking Section -->
+  <section class="booking-container">
+    <h2>Your Booking</h2>
+
+    <div class="booking-item">
+      <label for="service">Service</label>
+      <select id="service">
+        <option>Select</option>
+        <option>Haircut</option>
+        <option>Coloring</option>
+        <option>Facial</option>
+      </select>
+      <button class="edit-btn">Edit</button>
+    </div>
+
+    <div class="booking-item">
+      <label for="stylist">Stylist</label>
+      <select id="stylist">
+        <option>Select Stylist</option>
+        <option>Anna</option>
+        <option>Michael</option>
+        <option>Sophia</option>
+      </select>
+      <button class="edit-btn">Edit</button>
+    </div>
+
+    <div class="booking-item">
+      <label for="date">Date</label>
+      <input type="date" id="date">
+      <button class="edit-btn">Edit</button>
+    </div>
+
+    <div class="booking-item">
+      <label for="time">Time</label>
+      <input type="time" id="time">
+      <button class="edit-btn">Edit</button>
+    </div>
+
+    <div class="total">
+      <span>Total:</span>
+      <span id="total">$120</span>
+    </div>
+
+    <button class="payment-btn" onclick="openPage('salonpay.html')">Proceed to Payment</button>
+  </section>
+
+  <script>
+    // Example: dynamic cost calculation
+const serviceSelect = document.getElementById("service");
+const totalDisplay = document.getElementById("total");
+
+const servicePrices = {
+  "Haircut": 50,
+  "Coloring": 80,
+  "Facial": 120
+};
+
+serviceSelect.addEventListener("change", () => {
+  const selectedService = serviceSelect.value;
+  if (servicePrices[selectedService]) {
+    totalDisplay.textContent = `$${servicePrices[selectedService]}`;
+  } else {
+    totalDisplay.textContent = "$120"; // default
+  }
+});
+
+// Payment button click
+document.querySelector(".payment-btn").addEventListener("click", () => {
+  alert("Proceeding to payment...");
+});
+
+  </script>
+
+
+<script>
+    function openPage(Page){
+        window.location.href=Page;
+    }
+</script>
+</body>
+</html>
